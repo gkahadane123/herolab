@@ -13,6 +13,20 @@ A browser for a library of **AI-generated background visuals**, and a playground
 - **Texture & tone** — grain, vignette, grid, scanlines, mono and warm treatments.
 - **Upload your own** — drop in any image to mock it up with copy + fonts.
 - **Library** — search/filter all 131 visuals by name, tag, mood or colour; open any in a lightbox or send it straight to the mockup.
+- **Stock sources** — Curated (your 131), **Pexels** and **Unsplash** tabs with live search; click any result to use it as the hero background (with photographer attribution).
+
+## Stock image API keys
+
+Pexels and Unsplash need a free API key each. Keys are read from `config.js` (client-side):
+
+1. Pexels — get a key at https://www.pexels.com/api/
+2. Unsplash — create an app at https://unsplash.com/developers and use the **Access Key**
+3. Paste them into `config.js`:
+   ```js
+   window.HEROLAB_CONFIG = { PEXELS_KEY: "…", UNSPLASH_KEY: "…" };
+   ```
+
+Note: these keys ship in the site's JS and are publicly visible — that's the chosen client-side setup. Both services require crediting the photographer, which the app shows automatically.
 
 ## Keyboard
 
@@ -45,6 +59,7 @@ Fonts load from Google Fonts, so typography needs an internet connection; everyt
 |------|---------|
 | `index.html` | The app |
 | `metadata.js` | The 131 visuals with titles, descriptions, categories, tags, palettes |
+| `config.js` | Your Pexels / Unsplash API keys |
 | `fonts.js` | Google Font pairings |
 | `copy.js` | Sample landing copy per category |
 | `images/` | The background renders (compressed JPGs) |
